@@ -1,0 +1,29 @@
+-- Tabella Libro
+CREATE TABLE Libro (
+    isbn VARCHAR(20) PRIMARY KEY,        -- codice ISBN (es. 978-3-16-148410-0)
+    titolo VARCHAR(255) NOT NULL,
+    autore VARCHAR(255) NOT NULL,
+    anno INT,                             -- anno di pubblicazione
+    disponibile BOOLEAN DEFAULT TRUE      -- TRUE = disponibile, FALSE = in prestito
+);
+
+-- Tabella Utente
+CREATE TABLE Utente (
+    id INT PRIMARY KEY AUTO_INCREMENT,    -- identificativo numerico auto-generato
+    nome VARCHAR(100) NOT NULL,
+    cognome VARCHAR(100) NOT NULL
+);
+
+-- Tabella Prestito
+CREATE TABLE Prestito (
+    idPrestito INT PRIMARY KEY AUTO_INCREMENT,
+    isbn VARCHAR(20) NOT NULL,
+    idUtente INT NOT NULL,
+    dataInizio DATE NOT NULL,
+    dataFinePrevista DATE NOT NULL,
+    dataRestituzione DATE,                -- NULL = prestito ancora attivo
+    FOREIGN KEY (isbn) REFERENCES Libro(isbn)
+        ON DELETE RESTRICT ON UPDATE CASCADE,
+    FOREIGN KEY (idUtente) REFERENCES Utente(id)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+);
